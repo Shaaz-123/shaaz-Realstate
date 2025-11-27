@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaaz Real Estate</title>
+
+<!-- Google Icons -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f6f6f6;
+    }
+
+    /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: #0d1b2a;
+        color: white;
+        position: sticky;
+        top: 0;
+    }
+    nav h1 { margin: 0; }
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        background: url('https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=1400&q=80')
+        center/cover no-repeat;
+        height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+    .hero h2 {
+        font-size: 50px;
+        animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* PROPERTY LISTINGS */
+    .properties {
+        padding: 50px;
+    }
+    .title {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #0d1b2a;
+    }
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    .card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        transition: transform .3s;
+    }
+    .card:hover {
+        transform: translateY(-10px);
+    }
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .card-info {
+        padding: 20px;
+    }
+    .card-info h3 {
+        margin: 0 0 10px;
+        color: #1b263b;
+    }
+    .price {
+        font-size: 22px;
+        color: #4caf50;
+        font-weight: bold;
+    }
+
+    /* CONTACT SECTION */
+    .contact {
+        background: #1b263b;
+        color: white;
+        padding: 50px;
+        text-align: center;
+    }
+    input, textarea {
+        width: 60%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+    }
+    button {
+        padding: 12px 25px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #3e9144;
+    }
+
+    footer {
+        background: #0d1b2a;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>Shaaz Real Estate</h1>
+    <div>
+        <a href="#">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Find Your Dream Home Today</h2>
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties" class="properties">
+    <h2 class="title">Featured Properties</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=60">
+            <div class="card-info">
+                <h3>Luxury Villa</h3>
+                <p class="price">$850,000</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=60">
+            <div class="card-info">
+                <h3>Modern Apartment</h3>
+                <p class="price">$420,000</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=60">
+            <div class="card-info">
+                <h3>Family Home</h3>
+                <p class="price">$650,000</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <input type="text" id="name" placeholder="Your Name"><br>
+    <input type="email" id="email" placeholder="Your Email"><br>
+    <textarea id="message" rows="5" placeholder="Message"></textarea><br>
+    <button onclick="sendMessage()">Send Message</button>
+</section>
+
+<footer>
+    © 2025 Shaaz Real Estate | All Rights Reserved
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+function sendMessage() {
+    const name = document.getElementById("name").value;
+    alert("Thanks " + name + "! Your message has been received.");
+}
+</script>
+
+</body>
+</html>
